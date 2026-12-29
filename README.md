@@ -46,7 +46,7 @@ docker compose -f docker-compose-amd64.yml up
 - **GITHUB_API_URL** - GitHub API endpoint. Defaults to https://api.github.com
 - **GITHUB_SERVER_URL** - GitHub server endpoint. Defaults to https://github.com
 - **GIT_REPOSITORY** - Repository name _(required to create runners dedicated to a particular repo)_
-- **RUNNER_VERSION** - GitHub runner version. Defaults to `2.322.0`
+- **RUNNER_VERSION** - GitHub runner version. Defaults to the latest version in [actions/runner/releases]
 - **RUNNER_GROUP** - Runner group. Uses `default`
 - **RUNNER_NAME** - Runner name. Defaults to a random instance ID.
 - **WORK_DIR** - Work directory. Defaults to `_work`
@@ -141,6 +141,7 @@ export CHAT_ID=$(curl -s "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getU
 [BotFather]: https://t.me/botfather
 [telegram-topics]: https://telegram.org/blog/topics-in-groups-collectible-usernames
 [telegram-threads]: https://core.telegram.org/api/threads
+[actions/runner/releases]: https://github.com/actions/runner/releases
 
 [#restricting-the-use-of-self-hosted-runners]: https://docs.github.com/en/actions/hosting-your-own-runners/managing-self-hosted-runners/about-self-hosted-runners#restricting-the-use-of-self-hosted-runners
 [#self-hosted-runner-security]: https://docs.github.com/en/actions/hosting-your-own-runners/managing-self-hosted-runners/about-self-hosted-runners#self-hosted-runner-security

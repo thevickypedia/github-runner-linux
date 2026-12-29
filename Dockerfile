@@ -54,6 +54,7 @@ RUN ln -sf /usr/bin/python3 /usr/bin/python
 # ---- Install Node.js ----
 RUN curl -fsSL https://deb.nodesource.com/setup_${NODE_VERSION}.x | bash - && \
     apt-get install -y nodejs && \
+    npm install -g corepack && \
     corepack enable && \
     corepack prepare pnpm@latest --activate
 
@@ -69,6 +70,7 @@ ENV PATH="/usr/local/go/bin:${PATH}"
 RUN curl https://sh.rustup.rs -sSf | sh -s -- -y --default-toolchain ${RUST_VERSION}
 
 ENV PATH="${HOME}/.cargo/bin:${PATH}"
+RUN rustup update
 
 # ---- Copy scripts ----
 COPY scripts/* ./

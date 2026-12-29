@@ -4,6 +4,7 @@ SHELL ["/bin/bash", "-c"]
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV HOME="/home/docker"
+ENV PIP_BREAK_SYSTEM_PACKAGES=1
 
 # ---- Build arguments (override with --build-arg) ----
 ARG NODE_VERSION=26

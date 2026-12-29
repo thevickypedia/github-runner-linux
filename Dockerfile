@@ -1,4 +1,4 @@
-FROM ubuntu:22.04
+FROM ubuntu:24.04
 
 SHELL ["/bin/bash", "-c"]
 
@@ -6,14 +6,12 @@ ENV DEBIAN_FRONTEND=noninteractive
 ENV HOME="/home/docker"
 
 # ---- Build arguments (override with --build-arg) ----
-ARG NODE_VERSION=24
-ARG PYTHON_VERSION=3.11.8
-ARG GO_VERSION=1.25.4
+ARG NODE_VERSION=26
+ARG GO_VERSION=1.27.5
 ARG RUST_VERSION=stable
 
 # Export to environment
 ENV NODE_VERSION=${NODE_VERSION}
-ENV PYTHON_VERSION=${PYTHON_VERSION}
 ENV GO_VERSION=${GO_VERSION}
 ENV RUST_VERSION=${RUST_VERSION}
 
@@ -36,7 +34,12 @@ RUN apt-get update -y && \
     libffi-dev \
     ca-certificates \
     gnupg \
-    lsb-release && \
+    sqlite3 \
+    lsb-release \
+    python3 \
+    python3-pip \
+    python3-venv \
+    python3-dev && \
     rm -rf /var/lib/apt/lists/*
 
 # ---- Create non-root user ----
@@ -45,18 +48,8 @@ RUN useradd -m -s /bin/bash docker && \
     echo "docker ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers.d/docker && \
     chmod 0440 /etc/sudoers.d/docker
 
-# ---- Python (APT-based, major.minor only) ----
-# Extract major.minor (e.g. 3.11 from 3.11.8)
-RUN PYTHON_MM=$(echo ${PYTHON_VERSION} | cut -d. -f1,2) && \
-    apt-get update && \
-    apt-get install -y \
-        python${PYTHON_MM} \
-        python${PYTHON_MM}-venv \
-        python${PYTHON_MM}-dev \
-        python3-pip && \
-    python${PYTHON_MM} -m pip install --upgrade pip && \
-    ln -sf /usr/bin/python${PYTHON_MM} /usr/bin/python && \
-    rm -rf /var/lib/apt/lists/*
+# ---- Configure Python ----
+RUN ln -sf /usr/bin/python3 /usr/bin/python
 
 # ---- Install Node.js ----
 RUN curl -fsSL https://deb.nodesource.com/setup_${NODE_VERSION}.x | bash - && \
